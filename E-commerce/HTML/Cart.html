@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* NAVBAR */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 24px;
+    animation: floatY 4s ease-in-out infinite;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+
+/* ------------------ CART SECTION ------------------ */
+.cart-section {
+  padding: 60px 0;
+  background: linear-gradient(135deg, #f6d365, #fda085, #fbc2eb, #a18cd1);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite alternate;
+}
+
+/* Animated background */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.cart-title {
+  text-align: center;
+  font-weight: 800;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: #fff;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+
+/* Cart Item Card */
+.cart-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s forwards;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Staggered animation for multiple items */
+.cart-card:nth-child(1) { animation-delay: 0.1s; }
+.cart-card:nth-child(2) { animation-delay: 0.3s; }
+.cart-card:nth-child(3) { animation-delay: 0.5s; }
+.cart-card:nth-child(4) { animation-delay: 0.7s; }
+.cart-card:nth-child(5) { animation-delay: 0.9s; }
+.cart-card:nth-child(6) { animation-delay: 1.1s; }
+
+.cart-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Product Image */
+.cart-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-right: 20px;
+  transition: transform 0.6s ease;
+}
+
+.cart-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Product Details */
+.cart-details {
+  flex: 1;
+}
+
+.cart-details h5 {
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.cart-details p {
+  margin: 0;
+  font-weight: 600;
+  color: #ff4e50;
+}
+
+/* Quantity & Button */
+.btn-remove {
+  background: #ff4e50;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-remove:hover {
+  transform: scale(1.1);
+}
+
+/* Checkout Button */
+.checkout-btn {
+  display: block;
+  margin: 30px auto 0;
+  background: linear-gradient(135deg, #845ec2, #d65db1);
+  color: #fff;
+  padding: 15px 40px;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark ">
+  <div class="container">
+        <h1 class="navbar-brand">Shopzone</h1>
+    <div>
+      <ul class="navbar-nav ms-auto">
+         <li class="nav-item"><a class="nav-link" href="../HTML/Index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="../HTML/Product.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="../HTML/Signup.html">Sign Up</a></li>
+        <li class="nav-item"><a class="nav-link" href="../HTML/Login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="../HTML/Cart.html"><img src="../IMAGES/cart.png"  width="30" height="30" style="border-radius: 50%;"></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ===================== CART SECTION ===================== -->
+<section class="cart-section">
+
+  <h2 class="cart-title">Your Cart</h2>
+
+  <div class="container">
+    
+    <!-- Cart Item 1 -->
+    <div class="cart-card">
+      <img src="../IMAGES/watch.jpeg" alt="Product 1">
+      <div class="cart-details">
+        <h5>Smart Watch Pro</h5>
+        <p>$120</p>
+      </div>
+      <button class="btn btn-remove">Remove</button>
+    </div>
+
+    <!-- Cart Item 2 -->
+    <div class="cart-card">
+      <img src="../IMAGES/headphones.webp" alt="Product 2">
+      <div class="cart-details">
+        <h5>Wireless Headphones</h5>
+        <p>$80</p>
+      </div>
+      <button class="btn btn-remove">Remove</button>
+    </div>
+
+    <!-- Cart Item 3 -->
+    <div class="cart-card">
+      <img src="../IMAGES/speaker.jpeg" alt="Product 3">
+      <div class="cart-details">
+        <h5>Bluetooth Speaker</h5>
+        <p>$60</p>
+      </div>
+      <button class="btn btn-remove">Remove</button>
+    </div>
+
+    <!-- Cart Item 4 -->
+    <div class="cart-card">
+      <img src="../IMAGES/Aura.webp" alt="Product 4">
+      <div class="cart-details">
+        <h5>Aura</h5>
+        <p>$95</p>
+      </div>
+      <button class="btn btn-remove">Remove</button>
+    </div>
+
+    <!-- Cart Item 5 -->
+    <div class="cart-card">
+      <img src="../IMAGES/camera.jpg" alt="Product 5">
+      <div class="cart-details">
+        <h5>Portable Camera</h5>
+        <p>$150</p>
+      </div>
+      <button class="btn btn-remove">Remove</button>
+    </div>
+
+    <!-- Cart Item 6 -->
+    <div class="cart-card">
+      <img src="../IMAGES/bag.jpg" alt="Product 6">
+      <div class="cart-details">
+        <h5>Stylish Backpack</h5>
+        <p>$45</p>
+      </div>
+      <button class="btn btn-remove">Remove</button>
+    </div>
+
+    <!-- Checkout Button -->
+    <a href="#" class="checkout-btn">Proceed to Checkout</a>
+
+  </div>
+</section>
+
+</body>
+</html>

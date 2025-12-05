@@ -1,0 +1,144 @@
+/* GLOBAL */
+body {
+    background: linear-gradient(-45deg, #a333, #abd6ef, #7f98ea, #333);
+    font-family: "Poppins", sans-serif;
+    opacity: 0;
+    animation: fadePage 1s ease forwards;
+}
+
+/* PAGE LOAD FADE */
+@keyframes fadePage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* NAVBAR */
+.navbar-brand h1{
+    font-weight: 600;
+    font-size: 24px;
+    animation: floatY 4s ease-in-out infinite;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+/* FLOATING HERO HEADING */
+.hero h1 {
+    animation: floatY 4s ease-in-out infinite;
+}
+
+@keyframes floatY {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+ /* HERO */
+.hero {
+    background: linear-gradient(120deg, #a3cb11, #fc25a2);
+    color: white;
+    padding: 120px 0;
+    text-align: center;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* BUTTON RIPPLE EFFECT */
+.btn-custom {
+    background: #6a11cb;
+    color: white;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.btn-custom:hover {
+    background: #2575fc;
+}
+
+/* Ripple */
+.btn-custom::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    top: var(--y);
+    left: var(--x);
+    transition: width 0.5s ease, height 0.5s ease;
+}
+
+.btn-custom:active::after {
+    width: 250px;
+    height: 250px;
+}
+
+/* PRODUCT CARDS */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform .4s ease, box-shadow .4s ease;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+}
+
+/* Scroll fade-in (CSS only trick) */
+.product-card:nth-child(1) { animation-delay: .2s; }
+.product-card:nth-child(2) { animation-delay: .4s; }
+.product-card:nth-child(3) { animation-delay: .6s; }
+.product-card:nth-child(4) { animation-delay: .8s; }
+.product-card:nth-child(5) { animation-delay: 1s; }
+
+/* Hover animation with glow */
+.product-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+}
+
+/* Image zoom animation */
+.product-card img {
+    transition: transform .5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.14);
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SECTION TEXT ANIMATION */
+h2, h3, h4 {
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* Form box animation */
+.form-box, .admin-box {
+    animation: fadeUp .8s ease forwards;
+    opacity: 0;
+}
+
+/* Smooth hover shadow */
+.admin-box:hover {
+    transform: translateY(-5px);
+    transition: .3s ease;
+    box-shadow: 0px 15px 40px rgba(0,0,0,0.1);
+} 
